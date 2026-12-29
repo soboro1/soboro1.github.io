@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簿記の学習コース｜そぼろの簿記ノート</title>
+<meta name="description" content="簿記3級・2級の合格を目指す学習コース。YouTubeで見て、noteで読んで、練習ページで解く順番を1枚にまとめました。1級は一緒に学ぶコースです。">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800;900&family=Zen+Kaku+Gothic+New:wght@400;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: friendly, clear, a little playful
+   IDEA a page of the 仕訳帳 (journal): 借方 blue, 貸方 red, ruled lines, 締切の赤二重線, a そぼろ stamp
+   PICTURE a large journal sheet whose entries are the study route (理解→暗記→得点→合格力), each 貸方 links to a series
+   COLOUR the channel's own: brand blue field with stripes, white paper, 貸方 red, highlighter yellow
+   TYPE M PLUS 1p 900 display (like the thumbnails) + Zen Kaku Gothic New text + Klee One for handwritten entries
+   LAYOUT laptop: title across the blue band, journal sheet full width under it; phone: title, sheet (rows stack), buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f141c);--ink:light-dark(#141821,#eef2f8);--sub:light-dark(#4a5465,#a9b4c4);
+--blue:#1f6fe4;--blue2:light-dark(#1858b8,#6ea4ff);--red:light-dark(#d62f2f,#ff6b63);--yel:#ffd43b;
+--paper:light-dark(#ffffff,#171e29);--rule:light-dark(#cfdcf0,#2b3a52);--tint:light-dark(#eef4fd,#121a26);--line:light-dark(#dfe5ee,#2a3342)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"M PLUS 1p","Hiragino Sans",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--sub);max-width:42em;margin-top:12px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+nav .brand{display:flex;align-items:center;gap:10px;font:800 17px "M PLUS 1p",sans-serif;text-decoration:none;margin-right:auto}
+nav .brand img{width:34px;height:34px;border-radius:50%;background:#fff}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 4px}
+nav .links a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 10px;border-radius:8px}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+/* hero */
+.hero{background:var(--blue) repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 28px,transparent 28px 56px);color:#fff;padding-bottom:clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(34px,5.6vw,60px);font-weight:900;max-width:15em}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--yel) 62%);color:inherit;padding:0 .05em}
+.hero .lead{color:#e6efff;font-size:17px;margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:999px;font:800 16px "M PLUS 1p",sans-serif;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn.main{background:var(--yel);color:#141821;box-shadow:0 4px 0 #c9a100}
+.btn.sub{border:2px solid #fff;color:#fff}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,44px)}
+/* journal sheet */
+.sheet{background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 10px 0 rgba(0,0,0,.18);overflow:hidden;position:relative}
+.sheetHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:16px 22px 12px;border-bottom:2px solid var(--blue2)}
+.sheetHead b{font:900 22px "M PLUS 1p",sans-serif}
+.sheetHead span{color:var(--sub);font-size:14px}
+.jr{display:grid;grid-template-columns:4.2em minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.3fr);border-bottom:1px solid var(--rule)}
+.jr>*{padding:12px 14px;border-right:1px solid var(--rule)}
+.jr>*:last-child{border-right:0}
+.jr.th{background:var(--tint);font-weight:700;font-size:14px}
+.jr.th .dr{color:var(--blue2)}.jr.th .cr{color:var(--red)}
+.no{font:800 20px "M PLUS 1p",sans-serif;color:var(--sub);text-align:center}
+.hand{font-family:"Klee One","Hiragino Mincho ProN",serif;font-size:20px;line-height:1.4}
+.dr.hand{color:var(--blue2)}
+.cr.hand a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:4px}
+.memo{color:var(--sub);font-size:15px}
+.close{height:7px;border-bottom:2px solid var(--red);border-top:2px solid var(--red);margin:10px 14px 0 4.2em}
+.sheetFoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px 18px}
+.sheetFoot p{font-size:14px;color:var(--sub)}
+.stamp{flex:none;width:68px;height:68px;border:3px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;font:900 17px/1.05 "M PLUS 1p",sans-serif;text-align:center;transform:rotate(-12deg);opacity:.9}
+/* youtube */
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:30px;background:var(--tint);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
+.feature a:has(img){display:block}
+.feature img{border-radius:10px;width:100%;height:auto}
+.tag{display:inline-block;background:var(--red);color:#fff;font:800 13px "M PLUS 1p",sans-serif;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.feature h3{font-size:clamp(21px,2.4vw,26px)}
+.feature p{margin-top:10px}
+.three{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.three a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;font-weight:700}
+.three a:hover,.three a:focus-visible{border-color:var(--blue2);outline:none}
+.three small{color:var(--sub);font-weight:400;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--paper)}
+.card .kind{font-size:13px;color:var(--sub)}
+.card p{flex:1}
+.card .go{font-weight:700;color:var(--blue2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.card .go:hover{text-decoration:underline}
+.cHead{display:flex;gap:12px;align-items:center}
+.chip{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:900 19px "M PLUS 1p",sans-serif;color:#fff}
+/* note */
+.noteBand{background:var(--tint)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{border-bottom:1px solid var(--line)}
+.list a{display:block;padding:14px 4px;text-decoration:none}
+.list a:hover b,.list a:focus-visible b{text-decoration:underline}
+.list b{display:block;font-weight:700;line-height:1.5}
+.list span{display:block;color:var(--sub);font-size:14px;margin-top:2px}
+.list .new{color:var(--red);font-weight:700;font-size:13px;margin-right:6px}
+.sideH{font:800 17px "M PLUS 1p",sans-serif;margin-bottom:10px}
+.topics{display:grid;gap:12px}
+.topic{background:var(--paper);border-radius:12px;padding:16px 18px;border-left:6px solid var(--blue)}
+.topic.free{border-left-color:var(--yel)}
+.topic h3{font-size:17px}
+.topic p{font-size:15px;color:var(--sub);margin-top:4px}
+.plan{margin-top:14px;font-size:15px;color:var(--sub)}
+/* about */
+.about{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:start;margin-top:26px;max-width:880px}
+.about img{width:150px;height:150px;border-radius:50%;height:auto}
+.about p+p{margin-top:12px}
+.about .name{font:900 24px "M PLUS 1p",sans-serif;margin-bottom:8px}
+/* cta + footer */
+.cta{background:var(--blue) repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 28px,transparent 28px 56px);color:#fff}
+.cta .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.cta .btns{margin-top:0}
+footer{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+footer nav{all:unset;display:flex;flex-wrap:wrap;gap:4px 18px}
+footer a{min-height:32px;display:inline-flex;align-items:center}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.feature{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ nav .links a{padding:6px 8px;font-size:14px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .jr{grid-template-columns:2.6em minmax(0,1fr)}
+ .jr.th{display:none}
+ .jr .no{grid-row:span 3;font-size:17px;padding:12px 4px}
+ .jr>*{border-right:0;padding:4px 12px}
+ .jr .dr{padding-top:12px}.jr .memo{padding-bottom:12px}
+ .jr .dr::before{content:"借方 ";font:700 12px "Zen Kaku Gothic New",sans-serif;color:var(--sub)}
+ .jr .cr::before{content:"貸方 ";font:700 12px "Zen Kaku Gothic New",sans-serif;color:var(--sub)}
+ .close{margin-left:2.6em}
+ .about{grid-template-columns:minmax(0,1fr)}
+ .about img{width:104px;height:104px}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+.jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.prog{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 22px;margin-top:26px;max-width:640px}
+.prog b{font:900 20px "M PLUS 1p",sans-serif}
+.bar{height:12px;border-radius:99px;background:var(--rule);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:18px 20px}
+.step.done{border-color:var(--blue2);background:var(--tint)}
+.sHead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sHead .chip{background:var(--blue)}
+.sHead h3{flex:1 1 9em}
+.sHead label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}
+.sHead input{width:22px;height:22px;accent-color:#1f6fe4}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 22px;margin-top:10px}
+.ways h4{margin:0;font:800 14px "M PLUS 1p",sans-serif;color:var(--sub)}
+.ways a{display:flex;align-items:center;min-height:40px;font-weight:700;line-height:1.45;color:var(--blue2);text-underline-offset:4px}
+.ways .none{color:var(--sub);font-size:15px}
+.noteBox{border-left:6px solid var(--yel);background:var(--tint);border-radius:10px;padding:14px 18px;margin-top:22px;max-width:60em}
+.sub{margin-top:44px;font-size:24px}
+@media(max-width:700px){html{scroll-padding-top:110px}.ways{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="ページ内の移動">
+  <a class="brand" href="./"><img src="icon.png" alt="">そぼろの簿記ノート</a>
+  <div class="links"><a href="#k3">3級</a><a href="#k2">2級</a><a href="#k1">1級</a></div>
+</nav>
+<header class="hero band" id="top"><div class="wrap">
+  <h1>簿記の<mark>学習コース</mark></h1>
+  <p class="lead">YouTubeで見て、noteで読んで、練習ページで解く。上から順に進めて、できた単元にチェックを入れてください。</p>
+  <div class="prog"><b id="pt">3級</b><div class="bar" aria-hidden="true"><i id="pb"></i></div></div>
+</div></header>
+<section class="band" id="k3"><div class="wrap">
+  <h2>簿記3級コース</h2>
+  <p class="lead">全11単元と仕上げ。記事も動画も無料です。動画は全部見なくて大丈夫。分かりにくい所だけ選んでください。</p>
+  <p class="noteBox"><b>受ける時期を先に確認。</b>2027年4月1日以降の試験は出題範囲が変わり、手形が3級から外れ、固定資産の除却・定率法などが加わります。「債権・債務」や「帳簿」などの練習ページには、今の範囲の手形の問題が入っています。4月以降の範囲は「仕訳まるごと確認」で切り替えて確認できます。<a href="https://youtu.be/uYPzPLALBEA">変更点の聞き流し解説</a></p>
+  <ol class="steps" id="s3"></ol>
+  <h3 class="sub">仕上げ：本番形式で解く</h3>
+  <ol class="steps" id="f3"></ol>
+</div></section>
+<section class="band noteBand" id="k2"><div class="wrap">
+  <h2>簿記2級コース</h2>
+  <p class="lead">記事の多くはメンバーシップ「簿記まるごとプラン」（月500円）向けです。動画は連結会計から公開しています。</p>
+  <ol class="steps" id="s2"></ol>
+</div></section>
+<section class="band" id="k1"><div class="wrap">
+  <h2>簿記1級は、一緒に学ぶコース</h2>
+  <p class="lead">書いている本人も、1級の合格を目指して勉強中です。学んだ論点を、解説と練習問題にして公開しています。</p>
+  <div class="ways" id="s1"></div>
+</div></section>
+<footer><nav aria-label="外部リンク"><a href="./">トップ</a><a href="https://note.com/major_owl3656">note</a><a href="https://www.youtube.com/@yuuya-000">YouTube そぼろの数字教室</a></nav><span>© 2026 そぼろ</span></footer>
+<script>
+{
+const Y="https://youtu.be/",N="https://note.com/major_owl3656/n/",A="https://soboro1.github.io/accounting/";
+// [id, 記号, 単元名, 見る[], 読む[], 解く[]]
+const k3=[
+["1","簿記の基礎",[["漫画 第1〜6話",Y+"Kl7Hw3kaDEs"],["漫才「簿記はじめました」",Y+"XYAzBkJPLBE"],["歌「貸借一致」",Y+"xqOQOZSDAro"]],[["全11分野の地図",N+"n423faf14e5ab"]],[["簿記の基礎",A+"boki3-kiso.html"]]],
+["2","現金・預金",[["聞き流し「5つの罠」",Y+"YXYJGBtMlKQ"],["漫画 第49〜54話",Y+"r7XojLsQ3Lo"],["歌「Cash Check」",Y+"NeVOnvGYXeI"]],[["つまずきポイント5つ",N+"n752f63fb79bb"],["5つの罠（例題つき）",N+"n0753e91d7f81"]],[["現金・預金",A+"boki3-genkin.html"]]],
+["3","商品売買",[["聞き流し「5つの罠」",Y+"6vAdBnzuw04"],["漫画 第127〜132話",Y+"BEUmgmlVID8"],["歌「Buy and Sell」",Y+"BZCoSA6svrI"]],[["つまずきポイント5つ",N+"nf9a86d82e2d0"],["5つの罠（例題つき）",N+"n22e40b14b020"]],[["商品売買",A+"boki3-shohin.html"]]],
+["4","債権・債務",[["漫画 第31〜36話",Y+"XCSQrBcZWfw"],["漫画 第37〜42話",Y+"O3sRLi9RwIw"],["歌「Who Owes Who」",Y+"Md67lFfjIt0"],["歌「Record It」（電子記録債権）",Y+"_Rv7DD24_Bo"]],[["「ペア」で覚える債権・債務",N+"n071841f8d0b8"]],[["債権・債務",A+"boki3-saiken.html"]]],
+["5","固定資産",[["漫画 第79〜84話",Y+"g0qJauwD3Uc"],["歌「Book Value」",Y+"LG7HU23rUsI"]],[["減価償却がわかる",N+"n425c8e9cbab3"]],[["固定資産",A+"boki3-kotei.html"]]],
+["6","税金",[["漫画 第61〜66話（消費税・伝票）",Y+"i6gB3n5xuac"],["歌「Not My Money」",Y+"6axJaHBHmFE"]],[["「3つの箱」で整理",N+"n394bef5c5ba7"]],[["税金",A+"boki3-zeikin.html"]]],
+["7","株式会社の純資産",[["漫画 第97〜102話",Y+"HUV31HPxzOQ"],["歌「Keep the Rest」",Y+"iE1NjvnyrC8"]],[["元手と儲けの蓄え",N+"n7099ee74a01e"]],[["株式会社の純資産",A+"boki3-junshisan.html"]]],
+["8","訂正仕訳・伝票・証ひょう",[["漫才「居酒屋はじめました」",Y+"GfXbUXFymts"],["歌「Three Slips」",Y+"KNFAyVHA6fI"]],[["つまずきポイント5つ",N+"n41aa7e83a979"]],[["その他の取引",A+"boki3-sonota.html"]]],
+["9","帳簿",[["漫画 第109〜114話（補助簿）",Y+"gdXF1J-jzfc"],["漫画 第115〜120話（商品有高帳）",Y+"wMKPFq0W5UE"],["歌「単価アップデート」",Y+"LCvGyA22yE4"]],[["仕訳してから考える",N+"naaa01a2d3845"]],[["帳簿",A+"boki3-chobo.html"]]],
+["10","決算整理",[["漫画 第133〜138話（売上原価）",Y+"aFfQryNrCiY"],["漫画 第145〜150話（前払家賃）",Y+"q_D3ndpWYvM"],["聞き流し「貸倒れ5つの罠」",Y+"NnF0wqXgcGE"],["歌「Twelve Months」",Y+"LvtvIRBEhLc"]],[["必ず出る8パターン",N+"n5f4031f71a4e"],["貸倒れ5つの罠（例題つき）",N+"na0c473d2ab6d"]],[["決算整理",A+"boki3-kessan.html"]]],
+["11","決算手続き",[["漫画 第91〜96話",Y+"CiivinjowRw"],["漫画 第139〜144話（精算表）",Y+"S-YuHjFrc9M"],["歌「エイトカラム」",Y+"YKj2t_6UF6c"]],[["精算表・財務諸表・損益振替",N+"ne804e28daf69"]],[["決算手続き",A+"boki3-tetsuzuki.html"]]]];
+const f3=[
+["A","仕訳を速くする",[["フラッシュ仕訳 第1弾",Y+"VYMD7w6DK8Q"],["フラッシュ仕訳 第4弾",Y+"U0zGr1LCxz8"]],[["出る仕訳117パターン",N+"n779e8dc54745"]],[["仕訳まるごと確認",A+"boki3-shiwake-all.html"],["仕訳4択（レベル1は無料）","https://soboro1.github.io/boki3-shiwake/"]]],
+["B","大問ごとに解く",[],[["26形式の解き方の手順",N+"nd70c821672f7"]],[["第1問 15問",A+"boki3-shiwake-moshi.html"],["第2問 4回分",A+"boki3-dai2-moshi.html"],["第3問 3回分",A+"boki3-dai3-moshi.html"]]],
+["C","時間を計って通す",[],[["ハーフ模試の解説",N+"na6f888aa94dc"]],[["ハーフ模試（30分）",A+"boki3-half-moshi.html"],["試験直前チェック",A+"boki3-chokuzen.html"]]]];
+const k2=[
+["1","全体像をつかむ",[],[["全17単元・101論点の地図",N+"nd885fae3264e"]],[]],
+["2","商業簿記：第1問の仕訳",[],[["仕訳を論点ごとの型で固める",N+"n54755961c748"]],[["仕訳の総チェック 全214種類",N+"nc75f079a7064"]]],
+["3","商業簿記：決算と財務諸表",[],[["1つの試算表で最後まで",N+"n6254c2d43466"]],[]],
+["4","商業簿記：連結会計",[["連結会計 全30話まとめ",Y+"KU1WZtgsrbk"]],[["連結会計を同じ数字で最後まで",N+"n1df349af4c0f"]],[]],
+["5","工業簿記：個別・部門別・総合",[],[["図と仕訳で解説",N+"n5e33b1f55af9"]],[]],
+["6","工業簿記：標準原価・直接原価",[],[["標準原価・直接原価・CVP",N+"n92ac77986af6"]],[]],
+["7","仕上げ：本番形式",[],[["31形式の解く順番",N+"n2a8486a4ff00"]],[["商業簿記（60分）",N+"ndd9e57d6b2f7"],["工業簿記（30分）",N+"nc8b5d490f6c9"],["ハーフ模試（45分）",N+"n529bc4c2764a"]]]];
+const k1=[["始め方",[["学習の進め方",N+"n60c1d3a34080"],["6月合格までの7か月計画",N+"n286abbb2bf72"]]],["論点を探す",[["1級の全記事の目次",N+"n7299e5aa7d87"]]],["参加する",[["メンバーシップを見る","https://note.com/major_owl3656/membership"]]]];
+const L=a=>a.map(([t,u])=>`<a href="${u}">${t}</a>`).join('');
+const col=(h,a,e)=>`<div><h4>${h}</h4>${a.length?L(a):`<span class="none">${e}</span>`}</div>`;
+let mem={};try{mem=JSON.parse(localStorage.getItem('soboro-course')||'{}')}catch(e){}
+const draw=(el,rows,g)=>{document.getElementById(el).innerHTML=rows.map(([n,t,v,r,q])=>{const id=g+n;return `<li class="step${mem[id]?' done':''}"><div class="sHead"><span class="chip" aria-hidden="true">${n}</span><h3>${t}</h3><label><input type="checkbox" data-id="${id}" aria-label="${t} できた"${mem[id]?' checked':''}>できた</label></div><div class="ways">${col('見る（YouTube）',v,'準備中')}${col('読む（note）',r,'準備中')}${col('解く',q,'記事の中にあります')}</div></li>`}).join('')};
+draw('s3',k3,'3-');draw('f3',f3,'3-');draw('s2',k2,'2-');
+document.getElementById('s1').innerHTML=k1.map(([h,a])=>col(h,a,'')).join('');
+const total=k3.length+f3.length;
+const prog=()=>{const d=Object.keys(mem).filter(k=>k.startsWith('3-')&&mem[k]).length;document.getElementById('pt').textContent=`3級コース　${total}ステップ中 ${d} できた`;document.getElementById('pb').style.width=d/total*100+'%'};
+prog();
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;mem[id]=e.target.checked;e.target.closest('.step').classList.toggle('done',e.target.checked);try{localStorage.setItem('soboro-course',JSON.stringify(mem))}catch(_){}prog()});
+}
+</script>
+</body></html>
