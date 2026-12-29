@@ -157,18 +157,68 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 .noteBox{border-left:6px solid var(--yel);background:var(--tint);border-radius:10px;padding:14px 18px;margin-top:22px;max-width:60em}
 .sub{margin-top:44px;font-size:24px}
 @media(max-width:700px){html{scroll-padding-top:110px}.ways{grid-template-columns:minmax(0,1fr)}}
+
+.time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;margin-top:24px}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:20px 22px}
+.panel h3{font-size:17px}
+.big{font:900 40px/1.2 "M PLUS 1p",sans-serif;font-variant-numeric:tabular-nums;margin-top:8px}
+.big small{font-size:18px}
+.goal{color:var(--sub);font-size:15px}
+.panel .bar i{background:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.panel button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--blue2);background:transparent;color:var(--blue2);font:800 15px "M PLUS 1p",sans-serif;cursor:pointer}
+.panel button.go{background:var(--yel);border-color:var(--yel);color:#141821}
+.panel button.go.on{background:#d62f2f;border-color:#d62f2f;color:#fff}
+.panel button:focus-visible,.panel input:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.panel form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.panel form label{font-size:15px}
+.panel input{width:5.5em;min-height:44px;font:inherit;padding:6px 10px;border:1px solid var(--sub);border-radius:8px;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+.msg{min-height:1.75em;margin-top:10px;font-size:15px;color:var(--sub)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none;text-align:center;font-size:14px}
+.week .col{height:120px;display:flex;align-items:flex-end;background:var(--tint);border-radius:6px;overflow:hidden;margin:4px 0}
+.week .col i{display:block;width:100%;background:var(--blue)}
+.week .today{font-weight:700;color:var(--blue2)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--sub)}
+.facts dd{margin:0;font:900 19px "M PLUS 1p",sans-serif}
+@media(max-width:800px){.time{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.panel input{width:3.6em}.panel form{gap:6px}.panel form label{font-size:14px}.panel form button{padding:8px 11px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <nav aria-label="ページ内の移動">
   <a class="brand" href="./"><img src="icon.png" alt="">そぼろの簿記ノート</a>
-  <div class="links"><a href="#k3">3級</a><a href="#k2">2級</a><a href="#k1">1級</a></div>
+  <div class="links"><a href="#time" id="tNav">学習時間</a><a href="#k3">3級</a><a href="#k2">2級</a><a href="#k1">1級</a></div>
 </nav>
 <header class="hero band" id="top"><div class="wrap">
   <h1>簿記の<mark>学習コース</mark></h1>
   <p class="lead">YouTubeで見て、noteで読んで、練習ページで解く。上から順に進めて、できた単元にチェックを入れてください。</p>
   <div class="prog"><b id="pt">3級</b><div class="bar" aria-hidden="true"><i id="pb"></i></div></div>
 </div></header>
+<section class="band noteBand" id="time"><div class="wrap">
+  <h2>あなたの学習時間</h2>
+  <p class="lead">始める時に押して、終わったら止めるだけ。計測中に、このページから動画や記事へ移っても時間は進みます。</p>
+  <div class="time">
+    <div class="panel">
+      <h3 id="tHead">今週の学習時間</h3>
+      <p class="big" id="tWeek"></p>
+      <p class="goal" id="tGoal"></p>
+      <div class="bar" aria-hidden="true"><i id="tBar"></i></div>
+      <div class="acts"><button type="button" class="go" id="tGo">学習を始める</button><button type="button" id="tUndo">直前の記録を消す</button></div>
+      <p class="msg" id="tMsg" role="status"></p>
+      <form id="tAdd"><label for="tMin">計り忘れた分を足す</label><input id="tMin" type="number" inputmode="numeric" min="1" max="600" required aria-describedby="tu1"><span id="tu1">分</span><button>足す</button></form>
+      <form id="tSet"><label for="tH">1週間の目標</label><input id="tH" type="number" inputmode="decimal" min="0.5" max="80" step="0.5" required aria-describedby="tu2"><span id="tu2">時間</span><button>決める</button></form>
+    </div>
+    <div class="panel">
+      <h3>今週の学習状況</h3>
+      <p class="goal" id="tPrev"></p>
+      <ol class="week" id="tDays"></ol>
+      <dl class="facts" id="tFacts"></dl>
+    </div>
+  </div>
+  <p class="lead">記録は、今使っているブラウザの中だけに残ります。ほかの人には見えません。別の端末には引き継がれず、閲覧データを消すと記録も消えます。</p>
+</div></section>
 <section class="band" id="k3"><div class="wrap">
   <h2>簿記3級コース</h2>
   <p class="lead">全11単元と仕上げ。記事も動画も無料です。動画は全部見なくて大丈夫。分かりにくい所だけ選んでください。</p>
@@ -227,6 +277,49 @@ const total=k3.length+f3.length;
 const prog=()=>{const d=Object.keys(mem).filter(k=>k.startsWith('3-')&&mem[k]).length;document.getElementById('pt').textContent=`3級コース　${total}ステップ中 ${d} できた`;document.getElementById('pb').style.width=d/total*100+'%'};
 prog();
 document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;mem[id]=e.target.checked;e.target.closest('.step').classList.toggle('done',e.target.checked);try{localStorage.setItem('soboro-course',JSON.stringify(mem))}catch(_){}prog()});
+}
+
+{ // 学習時間（このブラウザの localStorage だけに保存）
+const K='soboro-study',$=i=>document.getElementById(i),MAX=180;
+const load=()=>{let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}return{goal:d.goal>0?d.goal:180,start:d.start||0,log:Array.isArray(d.log)?d.log:[]}};
+const save=d=>{try{localStorage.setItem(K,JSON.stringify(d));return true}catch(e){$('tMsg').textContent='このブラウザでは記録を保存できません。';return false}};
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=m=>m<60?`${m}分`:`${Math.floor(m/60)}時間${m%60?m%60+'分':''}`;
+const big=m=>fmt(m).replace(/(時間|分)/g,'<small>$1</small>');
+const passed=d=>Math.max(0,Math.floor((Date.now()-d.start)/60000));
+function draw(){
+  const d=load(),now=new Date(),by={};d.log.forEach(x=>by[x.d]=(by[x.d]||0)+x.m);
+  const mon=add(now,-((now.getDay()+6)%7)),wk=n=>[...Array(7)].map((_,i)=>by[key(add(mon,i+n))]||0);
+  const w=wk(0),sum=a=>a.reduce((x,y)=>x+y,0),t=sum(w),top=Math.max(...w,1);
+  $('tWeek').innerHTML=big(t);
+  $('tGoal').textContent=t>=d.goal?`目標 ${fmt(d.goal)}　達成しました`:`目標 ${fmt(d.goal)}　あと${fmt(d.goal-t)}`;
+  $('tBar').style.width=Math.min(100,t/d.goal*100)+'%';
+  $('tPrev').textContent=`先週 ${fmt(sum(wk(-7)))}`;
+  $('tDays').innerHTML=w.map((m,i)=>`<li${key(add(mon,i))===key(now)?' class="today" aria-current="date"':''}>${m?m+'分':'−'}<div class="col" aria-hidden="true"><i style="height:${m/top*100}%"></i></div>${'月火水木金土日'[i]}</li>`).join('');
+  // 今日まだ学習していなくても、昨日までの連続は切らさない
+  let c=0,p=by[key(now)]?now:add(now,-1);while(by[key(p)]){c++;p=add(p,-1)}
+  $('tFacts').innerHTML=[['合計',fmt(sum(Object.values(by)))],['記録した回数',d.log.length+'回'],['連続',c+'日'],['1日の最高',fmt(Math.max(0,...Object.values(by)))]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('tGo').textContent=d.start?`終わって記録する（${passed(d)}分）`:'学習を始める';$('tGo').classList.toggle('on',!!d.start);
+  $('tNav').textContent=d.start?`計測中 ${passed(d)}分`:'学習時間';
+  $('tUndo').hidden=!d.log.length;
+  if(document.activeElement!==$('tH'))$('tH').value=d.goal/60;
+}
+const put=(d,m,day)=>{d.log.push({d:day,m});return save(d)};
+$('tGo').onclick=()=>{
+  const d=load();
+  if(!d.start){d.start=Date.now();if(save(d))$('tMsg').textContent='計測を始めました。'}
+  else{
+    const m=passed(d),day=key(new Date(d.start));d.start=0;
+    if(m<1){if(save(d))$('tMsg').textContent='1分未満だったので、記録しませんでした。'}
+    else if(m>MAX){if(save(d)){$('tMsg').textContent=`${fmt(m)}たっていました。止め忘れかもしれないので、記録していません。実際の時間を下の欄で足してください。`;$('tMin').focus()}}
+    else if(put(d,m,day))$('tMsg').textContent=`${fmt(m)}を記録しました。`;
+  }
+  draw()};
+$('tUndo').onclick=()=>{const d=load(),x=d.log.pop();if(x&&save(d))$('tMsg').textContent=`${fmt(x.m)}の記録を消しました。`;draw()};
+$('tAdd').onsubmit=e=>{e.preventDefault();const m=Math.round($('tMin').value);if(m>=1&&m<=600&&put(load(),m,key(new Date()))){$('tMsg').textContent=`今日の記録に${fmt(m)}を足しました。`;$('tMin').value=''}draw()};
+$('tSet').onsubmit=e=>{e.preventDefault();const d=load();d.goal=Math.round($('tH').value*60);if(d.goal>0&&save(d))$('tMsg').textContent=`目標を${fmt(d.goal)}にしました。`;draw()};
+addEventListener('storage',draw);document.addEventListener('visibilitychange',draw);setInterval(draw,15000);draw();
 }
 </script>
 </body></html>
