@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電車でわかる物理基礎</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101c2c);--ink:light-dark(#14263d,#eef5fb);--sub:light-dark(#4a5c72,#b3c3d4);--sky:light-dark(#9bdcf7,#17395a);--far:light-dark(#7cc5e6,#21496e);--near:light-dark(#5aa9d0,#2b5a84);--sun:light-dark(#ffd84a,#6b5410);--red:light-dark(#d8341f,#ff7a63);--line:light-dark(#c9d8e4,#34495f);--area:light-dark(#ffe58a,#6d5b1c);--ok:light-dark(#0b6b8f,#7fd3f5);--btn:light-dark(#14263d,#eef5fb);--btnt:light-dark(#fff,#14263d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.75 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;line-break:strict}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3,p{margin:0}h1 span,h2 span{display:inline-block}
+h1{font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1.2;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(25px,3.6vw,36px);line-height:1.3;text-wrap:balance}
+h3{font-weight:900;font-size:19px;line-height:1.5}
+h2+p{margin-top:10px;max-width:40em}
+nav{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;padding-bottom:12px}nav a[aria-current]{font-weight:900;text-decoration-thickness:4px;text-underline-offset:6px}
+[hidden]{display:none!important}
+nav b{font-weight:900;margin-right:auto}
+a{color:inherit}nav a{padding:10px 0}
+button{font:inherit;font-weight:700;line-height:1.4;min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],.go{background:var(--btn);color:var(--btnt)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#top,.hero{background:var(--sky)}#top{padding-top:16px}
+#top .in,.hero .in{padding:0 max(5vw,16px);max-width:1200px}
+.hero{margin-top:-1px}.hero .in>p{margin-top:8px;max-width:36em}
+#scene{display:block;width:100%;height:190px}
+#lab{background:var(--bg);padding-top:20px}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px}
+#graph{display:block;width:100%;height:290px}
+#graph text{fill:var(--sub);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#say{margin-top:14px;min-height:7.2em}#say b{font-size:24px;font-weight:900;display:block;line-height:1.4;font-variant-numeric:tabular-nums}
+label{display:flex;justify-content:space-between;margin-top:8px}output{font-weight:900;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--red)}
+.sun{background:var(--sun)}
+.pickbox{margin-top:22px}
+#form{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:center;min-height:9em}
+.eq{font:italic 600 clamp(27px,5vw,46px)/1.4 "Times New Roman",serif;white-space:nowrap}
+.eq span{font-style:normal}sup,sub{font-size:.6em;line-height:0}
+.letters{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}
+.letters i{font:italic 600 21px "Times New Roman",serif;margin-right:6px}.letters i:has(+sub){margin-right:0}
+.qs{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:36px 48px}
+.qs li{border-top:3px solid var(--ink);padding-top:14px}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}
+.ch button{text-align:left}
+.ch .good{background:var(--ok);border-color:var(--ok);color:var(--btnt)}.ch .bad{border-color:var(--red);color:var(--red)}
+.fb{min-height:1.75em}.fb b{color:var(--red)}.fb.y b{color:var(--ok)}
+summary{cursor:pointer;padding:10px 0;font-weight:700}details p{padding-bottom:6px}
+.score{font-weight:900;font-size:20px}
+#map{background:var(--sky)}
+#units{list-style:none;padding:0;margin:26px 0 0;border-left:8px solid var(--red);margin-left:10px}
+#units li{position:relative;padding:0 0 24px 30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 28px}
+#units li:last-child{padding-bottom:0}
+#units li::before{content:"";box-sizing:border-box;position:absolute;left:-16px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--red)}
+#units li.now::before{background:var(--red)}
+.lb,.lb2{fill:var(--ink);font-size:24px;font-weight:900;paint-order:stroke;stroke:var(--sky);stroke-width:7px;stroke-linejoin:round}.lb2{font-size:22px}#balance .lb{stroke:var(--bg)}#pair .lb{stroke:var(--sun);font-size:21px}
+#stage,#bstage{display:block;width:100%;height:auto}#fbench{margin-top:16px;align-items:center}#fwork{padding-bottom:28px}#fmsg{min-height:7em;margin:12px 0}#fmsg b{color:var(--red)}#fmsg .y{color:var(--ink)}
+#beq{font-style:normal;margin-top:16px}#pair svg{display:block;width:100%;max-width:420px;height:auto}#pair .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:22px}
+footer{background:light-dark(#14263d,#0a1420);color:#fff;padding:26px max(5vw,16px)}
+@media(max-width:680px){.two,#pair .two,#form,#units li{grid-template-columns:minmax(0,1fr)}#scene{height:150px}#graph{height:240px}}
+</style></head><body>
+<header id="top"><div class="in">
+<nav><b>電車でわかる物理基礎</b><a href="#vt">v-tグラフ</a><a href="#force">力の見つけ方</a><a href="#map">単元一覧</a></nav></div></header>
+<main class="unit" id="vt"><div class="hero"><div class="in">
+<h1><span>v-tグラフは、</span><span>電車に乗ると読める</span></h1>
+<p>駅を出て、一定の速さで走って、次の駅で止まる。いつもの電車の動きが、そのまま1本のグラフになります。</p>
+</div><svg id="scene" role="img" aria-label="駅から駅へ走る電車"></svg></div>
+
+<section class="band" id="lab"><div class="in two">
+<div><svg id="graph" role="img" aria-label="電車の速度と時間のグラフ"></svg>
+<label for="time">時刻を動かす<output id="oT"></output></label><input type="range" id="time" min="0" step="0.5">
+<div class="row"><button class="go" id="play">発車する</button></div></div>
+<div><h2 style="font-size:24px">グラフのどこを見る？</h2>
+<div class="row" id="modes" style="margin-top:12px"><button data-m="h">高さ</button><button data-m="s">傾き</button><button data-m="a">面積</button></div>
+<p id="say" aria-live="off"></p>
+<h3 style="margin-top:12px">電車の走り方を変える</h3>
+<label for="acc">加速度<output id="oA"></output></label><input type="range" id="acc" min="0.5" max="1.5" step="0.1">
+<label for="cru">一定の速さで走る時間<output id="oC"></output></label><input type="range" id="cru" min="0" max="30" step="1">
+</div></div></section>
+
+<section class="band sun" id="pick"><div class="in">
+<h2><span>式は、</span><span>「出てこない文字」で</span><span>選ぶ</span></h2>
+<p>問題文に数字がある文字と、求めたい文字に印をつけます。5つのうち、印がつかずに残った1つを押してください。</p>
+<div class="letters"><span><i>v</i><sub>0</sub> はじめの速度</span><span><i>v</i>あとの速度</span><span><i>a</i>加速度</span><span><i>t</i>時間</span><span><i>x</i>進んだ距離（変位）</span></div>
+<div class="row pickbox" id="miss"></div><div id="form" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="in">
+<h2><span>練習6問。</span><span>間違え方まで解説します</span></h2>
+<p>間違えても大丈夫。選んだ答えから、どこでずれたのかがわかります。何度でも選び直せます。</p>
+<ol class="qs" id="qs"></ol>
+<div class="row" style="margin-top:30px"><span class="score" id="score" aria-live="polite"></span><button id="reset">最初から解き直す</button></div>
+</div></section>
+
+</main>
+<main class="unit" id="force" hidden>
+<div class="hero"><div class="in">
+<h1><span>力の図は、</span><span>「触れているもの」</span><span>から描ける</span></h1>
+<p>まず重力を描く。次に、物体のまわりを1周して、触れているものから受ける力を探す。この順番なら、描きもれも描きすぎも防げます。</p>
+<div class="row" id="fscenes" style="margin-top:16px"></div>
+<div class="two" id="fbench"><svg id="stage" viewBox="0 0 600 380" role="img"></svg>
+<div id="fwork"><h2 id="fq" style="font-size:22px"></h2><p id="fmsg" aria-live="polite"></p><div class="row" id="fchips"></div>
+<div class="row" style="margin-top:18px"><button class="go" id="fdone">これで全部</button><button id="fclear">矢印を消す</button></div></div></div>
+</div></div>
+<section class="band" id="balance"><div class="in"><h2><span>垂直抗力は、</span><span>いつも重力と同じ？</span></h2>
+<p>重さ20 Nのかばんを、糸で上に引いたり、手で下に押したりしてみましょう。かばんは止まったままです。</p>
+<div class="two" style="margin-top:18px"><svg id="bstage" viewBox="0 0 600 380" role="img" aria-label="床のかばんにはたらく力"></svg>
+<div><label for="pull">糸や手の力<output id="oP"></output></label><input type="range" id="pull" min="-8" max="20" step="1">
+<h3 style="margin-top:16px">上向きの合計 = 下向きの合計</h3><div class="eq" id="beq"></div><p id="bsay" style="margin-top:8px"></p></div></div></div></section>
+<section class="band sun" id="pair"><div class="in"><h2><span>「つり合い」と</span><span>「作用・反作用」は、</span><span>受ける物体が違う</span></h2>
+<div class="two"><div><svg id="ar1" viewBox="0 0 300 310" role="img" aria-label="本が受ける重力と垂直抗力"></svg><h3>つり合い</h3><p>2つとも<strong>本が</strong>受ける力です。1つの物体の図に、両方描きます。</p></div>
+<div><svg id="ar2" viewBox="0 0 300 310" role="img" aria-label="本と机がお互いに押す力"></svg><h3>作用・反作用</h3><p>片方は本、もう片方は<strong>机が</strong>受ける力です。別々の物体なので、本の図には1つしか描きません（見やすいように、本と机を離しています）。</p></div></div></div></section>
+<section class="band" id="fquiz"><div class="in"><h2><span>練習6問。</span><span>間違え方まで解説します</span></h2><p>迷ったら、まず物体を1つ決めて、小さく図を描いてみましょう。</p>
+<ol class="qs" id="fqs"></ol><div class="row" style="margin-top:30px"><span class="score" id="fscore" aria-live="polite"></span><button id="freset">最初から解き直す</button></div></div></section>
+</main>
+<section class="band" id="map"><div class="in">
+<h2>どこで止まっていますか？</h2>
+<p>症状から単元を選べるようにしていきます。いま使えるのは、最初の2駅です。</p>
+<ul id="units"></ul></div></section>
+<footer><div class="in">元塾講師がつくる、物理基礎のつまずき解消ページです。試作版。電車の動きは、計算しやすいように簡単にしています。</div></footer>
+<script src="quiz.js"></script><script src="force.js"></script>
+<script>{
+const $=i=>document.getElementById(i),T1=20,T3=10,f=(n,d=1)=>(+n.toFixed(d)).toString().replace('-','−');
+let st={a:1,c:20,t:26,m:'a',miss:'x'};
+const V=()=>st.a*T1,T=()=>T1+st.c+T3;
+const vel=t=>t<=T1?st.a*t:t<=T1+st.c?V():Math.max(0,V()*(1-(t-T1-st.c)/T3));
+const dist=t=>{let x=st.a*Math.min(t,T1)**2/2;if(t>T1)x+=V()*Math.min(t-T1,st.c);const u=t-T1-st.c;if(u>0)x+=V()*u-V()/T3*u*u/2;return x};
+const phase=t=>t<T1?0:t<T1+st.c?1:2;
+const slope=t=>[st.a,0,-V()/T3][phase(t)];
+const scene=()=>{const s=$('scene');if(!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,g=H-26,tw=Math.min(190,W*.36);let o=`<circle cx="${W*.8}" cy="34" r="24" fill="var(--sun)"/><path d="M0 ${g}V${H*.55}Q${W*.2} ${H*.2} ${W*.42} ${H*.55}T${W} ${H*.42}V${g}Z" fill="var(--far)"/>`;
+for(let x=0,i=0;x<W;i++){const w=34+i*17%30,h=24+i*29%46;o+=`<path d="M${x} ${g}v${-h}h${w}v${h}z" fill="var(--near)"/>`;x+=w+10+i*13%24}
+for(let x=W*.06;x<W;x+=Math.max(120,W/7))o+=`<path d="M${x} ${g}V${g-92}h22" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+o+=`<path d="M0 ${g-86}H${W}" stroke="var(--ink)"/><path d="M0 ${g}H${W}V${H}H0Z" fill="light-dark(#14263d,#0a1420)"/>`;
+const c=[.12,.36,.6].map(k=>`<rect x="${tw*k}" y="13" width="${tw*.17}" height="17" rx="3" fill="#bfe9fb"/>`).join('');
+o+=`<g id="tr"><rect width="${tw}" height="50" rx="9" fill="#f7f3ea"/><path d="M0 34H${tw}v8H0Z" fill="#d8341f"/>${c}<path d="M${tw*.86} 11h${tw*.09}q${tw*.05} 0 ${tw*.05} 9v12h${-tw*.14}z" fill="#25405c"/><path d="M${tw*.45} 0l12-14 12 14M${tw*.45} -14h26" fill="none" stroke="var(--ink)" stroke-width="3"/>${[.14,.26,.72,.84].map(k=>`<circle cx="${tw*k}" cy="52" r="7" fill="#25405c" stroke="#9db0c2" stroke-width="2"/>`).join('')}</g>`;
+o+=[0,W-tw-8].map(x=>`<path d="M${x} ${g-3}h${tw+8}v29h${-tw-8}z" fill="light-dark(#d9e3ea,#54697d)"/><path d="M${x} ${g-3}h${tw+8}v5h${-tw-8}z" fill="#ffd84a"/>`).join('');
+s.innerHTML=o;s.dataset.g=g;s.dataset.r=W-tw-8;move()};
+const move=()=>{const s=$('scene'),r=+s.dataset.r;$('tr')?.setAttribute('transform',`translate(${4+(r)*dist(st.t)/dist(T())} ${s.dataset.g-62})`)};
+const graph=()=>{const s=$('graph');if(!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,L=38,B=46,R=14,U=26,X=t=>L+t/60*(W-L-R),Y=v=>H-B-v/32*(H-B-U),t=st.t,v=vel(t),on=k=>st.m===k;let o='';
+const pts=u=>[[0,0],[T1,V()],[T1+st.c,V()],[T(),0]].filter(p=>p[0]<u).concat([[u,vel(u)]]).map(p=>X(p[0])+' '+Y(p[1])).join('L');
+for(let i=0;i<=30;i+=10)o+=`<path d="M${L} ${Y(i)}H${W-R}" stroke="var(--line)"/><text x="${L-7}" y="${Y(i)+5}" text-anchor="end">${i}</text>`;
+for(let i=10;i<=60;i+=10)o+=`<path d="M${X(i)} ${Y(0)}V${U}" stroke="var(--line)"/><text x="${X(i)}" y="${H-27}" text-anchor="middle">${i}</text>`;
+if(on('a')&&t>0)o+=`<path d="M${pts(t)}L${X(t)} ${Y(0)}Z" fill="var(--area)"/>`;
+o+=`<text x="4" y="14">速度 v［m/s］</text><text x="${W-R}" y="${H-6}" text-anchor="end">時刻 t［s］</text><path d="M${L} ${U}V${Y(0)}H${W-R}" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M${pts(T())}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>`;
+if(on('h'))o+=`<path d="M${X(t)} ${Y(0)}V${Y(v)}" stroke="var(--red)" stroke-width="6"/>`;
+if(on('s')){const p=phase(t),[a,b]=[[0,T1],[T1,T1+st.c],[T1+st.c,T()]][p];o+=`<path d="M${X(a)} ${Y(vel(a))}L${X(b)} ${Y(vel(b))}" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/>`;if(p!==1)o+=`<path d="M${X(a)} ${Y(vel(a))}H${X(b)}V${Y(vel(b))}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>`}
+o+=`<circle cx="${X(t)}" cy="${Y(v)}" r="8" fill="var(--red)" stroke="var(--bg)" stroke-width="3"/>`;s.innerHTML=o};
+const say=()=>{const t=st.t,v=vel(t),p=phase(t),a=slope(t);$('say').innerHTML=st.m==='h'?`<b>速度 ${f(v)} m/s</b>高さは、その瞬間の速度です。時速に直すと約${f(v*3.6,0)} km/h。${p===1?'横にまっすぐなところは「止まっている」ではなく「同じ速さで走っている」。':'グラフが0に触れているときだけ、電車は止まっています。'}`:
+st.m==='s'?`<b>加速度 ${f(a,2)} m/s²</b>${['傾きは加速度。右上がりなので、1秒ごとに'+f(a,2)+' m/sずつ速くなります。','傾きが0なので、加速度も0。速度は変わりません。','右下がりなので加速度はマイナス。1秒ごとに'+f(-a,2)+' m/sずつ遅くなります。'][p]}`:
+`<b>進んだ距離 ${f(dist(t))} m</b>グラフの下の面積が、進んだ距離です。${['いまは三角形。底辺×高さ÷2で求められます。公式の½は、この「÷2」です。','加速中の三角形に、長方形（速さ×時間）を足した形です。','ブレーキ中も前に進んでいるので、面積は増え続けます。'][p]}`};
+const upd=()=>{st.t=Math.min(st.t,T());$('time').max=T();$('time').value=st.t;$('acc').value=st.a;$('cru').value=st.c;$('oT').textContent=f(st.t)+' 秒';$('oA').textContent=f(st.a)+' m/s²';$('oC').textContent=st.c+' 秒';document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));graph();say();move()};
+let raf=0,last=0;const stop=()=>{cancelAnimationFrame(raf);raf=0;$('play').textContent='発車する'};
+const tick=n=>{st.t+=Math.min(.1,(n-last)/1000)*5;last=n;if(st.t>=T()){st.t=T();upd();stop();return}upd();raf=requestAnimationFrame(tick)};
+$('play').onclick=()=>{if(raf)return stop();if(st.t>=T()||st.fresh!==0){st.t=0;st.fresh=0}last=performance.now();$('play').textContent='一時停止';raf=requestAnimationFrame(tick)};
+$('time').oninput=e=>{stop();st.fresh=0;st.t=+e.target.value;upd()};
+$('acc').oninput=e=>{st.a=+e.target.value;upd()};$('cru').oninput=e=>{st.c=+e.target.value;upd()};
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){st.m=m;upd()}};
+const V0='v<sub>0</sub>',F={x:[`v = ${V0} + at`,'距離が出てこないとき','「静止から加速度2.0 m/s²で5.0秒。速度は？」','はじめの速度に、増えた分（加速度×時間）を足すだけの式です。'],v:[`x = ${V0}t + <span>½</span>at<sup>2</sup>`,'あとの速度が出てこないとき','「静止から加速度2.0 m/s²で5.0秒。進んだ距離は？」','長方形の面積と三角形の面積を足した式です。'],t:[`v<sup>2</sup> − ${V0}<sup>2</sup> = 2ax`,'時間が出てこないとき','「20 m/sからブレーキをかけて止まるまでの距離は？」','「何秒」がどこにも書かれていなければ、この式です。'],a:[`x = <span>½</span>(${V0} + v)t`,'加速度が出てこないとき','「5.0秒で10 m/sから20 m/sになった。進んだ距離は？」','台形の面積そのもの。教科書の3つの式になくても、グラフから作れます。']};
+const pick=()=>{$('miss').innerHTML=['x','v','t','a'].map(k=>`<button data-k="${k}" aria-pressed="${st.miss===k}">${{x:'距離 x',v:'あとの速度 v',t:'時間 t',a:'加速度 a'}[k]}</button>`).join('');const q=F[st.miss];$('form').innerHTML=`<div class="eq">${q[0]}</div><div><h3>${q[1]}</h3><p>${q[3]}</p><p>例：${q[2]}</p></div>`};
+$('miss').onclick=e=>{const k=e.target.dataset.k;if(k){st.miss=k;pick();document.querySelector(`#miss [data-k=${k}]`).focus()}};
+const Q=[
+['v-tグラフが横にまっすぐのびています。このとき電車は？（速度は0ではありません）',[['止まっている','x-tグラフ（位置のグラフ）と混ざっています。縦軸が何か、最初に確認しましょう。'],['だんだん速くなっている','速くなるなら、グラフは右上がりです。'],['同じ速さで走っている',1],['後ろへ進んでいる','後ろへ進むときは、グラフが0より下にきます。']],'縦軸は速度。高さが変わらないなら、速度も変わりません。'],
+['72 km/hは何m/s？',[['1.2 m/s','60で割っていませんか。1時間は60分、さらに1分は60秒です。'],['20 m/s',1],['72 m/s','数字はそのままにできません。72 m/sは時速約260 kmです。'],['259.2 m/s','3.6をかけています。km/hからm/sは3.6で「割る」。秒速のほうが小さい数になります。']],'72 km = 72000 m、1時間 = 3600秒。72000 ÷ 3600 = 20。まとめると3.6で割るのと同じです。'],
+['止まっていた電車が、加速度2.0 m/s²で5.0秒間加速しました。速度は？',[['10 m/s',1],['2.5 m/s','割り算をしています。1秒ごとに2.0ずつ増えるので、5秒分はかけ算です。'],['7.0 m/s','足し算をしています。2.0は「1秒ごとに増える量」です。'],['25 m/s','25は進んだ距離の数字です。聞かれているのは速度です。']],'出てこない文字は距離 x。v = 0 + 2.0 × 5.0 = 10。'],
+['同じ電車が、その5.0秒間に進んだ距離は？',[['50 m','½を忘れています。グラフの下は三角形なので、÷2が必要です。'],['10 m','10は5.0秒後の速度の数字です。'],['5.0 m','tの2乗を忘れています。5.0² = 25です。'],['25 m',1]],'底辺5.0、高さ10の三角形の面積。5.0 × 10 ÷ 2 = 25。式なら ½ × 2.0 × 5.0² = 25。'],
+['6.0 m/sで走る自転車がブレーキをかけ、3.0秒で止まりました。進む向きを正とすると、加速度は？',[['2.0 m/s²','数字は合っています。遅くなっているので、進む向きと逆、つまりマイナスです。'],['−2.0 m/s²',1],['−18 m/s²','かけ算をしています。加速度は「1秒あたり」なので、時間で割ります。'],['−0.50 m/s²','割る順番が逆です。速度の変化 ÷ 時間です。']],'（あとの速度 − はじめの速度）÷ 時間 =（0 − 6.0）÷ 3.0 = −2.0。'],
+['20 m/sで走る電車が、加速度−2.0 m/s²で減速して止まりました。止まるまでに進んだ距離は？',[['200 m','2axの「2」を忘れています。'],['10 m','10は止まるまでの時間（10秒）の数字です。'],['100 m',1],['−100 m','前に進みながら止まったので、距離はプラス。左辺は「あと² − はじめ²」の順です。']],'時間 t が出てこないので v² − v₀² = 2ax。0 − 20² = 2 ×（−2.0）× x、−400 = −4.0x、x = 100。']];
+makeQuiz($('qs'),$('score'),$('reset'),'butsuri-vt',Q);
+$('units').innerHTML=[['グラフと式の使い分けがわからない','速度・加速度とv-tグラフ',1],['物体にはたらく力を、図にかき込めない','力の見つけ方とつり合い',2],['ma = F の F に何を入れるかわからない','運動方程式と摩擦力'],['エネルギー保存を、いつ使えばいいかわからない','仕事と力学的エネルギー'],['熱量の計算で、文字が多くて混乱する','熱と温度'],['波のグラフが2種類あって見分けられない','波と音'],['直列と並列で、何が同じになるのか迷う','電気と回路']].map(u=>`<li class="${u[2]?'now':''}"><h3>${u[0]}</h3><p>${u[1]}（${u[2]?'<a href="#'+(u[2]===1?'vt':'force')+'">いま使えます</a>':'準備中'}）</p></li>`).join('');
+const route=()=>{const el=$(location.hash.slice(1)),on=el?.closest('.unit')||(el?null:$('vt'));if(on){if(on.id!=='vt')stop();document.querySelectorAll('.unit').forEach(u=>u.hidden=u!==on);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+on.id))}if(el)el.classList.contains('unit')?scrollTo(0,0):el.scrollIntoView()};
+addEventListener('hashchange',route);
+const start=d=>{const{force,...v}=d||{};if(v.a)st={...st,...v};forceStart(force);route();scene();upd();pick();const ro=new ResizeObserver(()=>{scene();graph()});ro.observe($('graph'))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st,force:forceState()}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
