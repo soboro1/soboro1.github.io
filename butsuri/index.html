@@ -59,6 +59,7 @@ summary{cursor:pointer;padding:10px 0;font-weight:700}details p{padding-bottom:6
 .lb,.lb2{fill:var(--ink);font-size:24px;font-weight:900;paint-order:stroke;stroke:var(--sky);stroke-width:7px;stroke-linejoin:round}.lb2{font-size:22px}#balance .lb{stroke:var(--bg)}#pair .lb{stroke:var(--sun);font-size:21px}
 #stage,#bstage{display:block;width:100%;height:auto}#fbench{margin-top:16px;align-items:center}#fwork{padding-bottom:28px}#fmsg{min-height:7em;margin:12px 0}#fmsg b{color:var(--red)}#fmsg .y{color:var(--ink)}
 #beq{font-style:normal;margin-top:16px}#pair svg{display:block;width:100%;max-width:420px;height:auto}#pair .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:22px}
+.links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}.links a{padding:10px 0}
 footer{background:light-dark(#14263d,#0a1420);color:#fff;padding:26px max(5vw,16px)}
 @media(max-width:680px){.two,#pair .two,#form,#units li{grid-template-columns:minmax(0,1fr)}#scene{height:150px}#graph{height:240px}}
 </style></head><body>
@@ -120,7 +121,7 @@ footer{background:light-dark(#14263d,#0a1420);color:#fff;padding:26px max(5vw,16
 <h2>どこで止まっていますか？</h2>
 <p>症状から単元を選べるようにしていきます。いま使えるのは、最初の2駅です。</p>
 <ul id="units"></ul></div></section>
-<footer><div class="in">元塾講師がつくる、物理基礎のつまずき解消ページです。試作版。電車の動きは、計算しやすいように簡単にしています。</div></footer>
+<footer><div class="in">元塾講師がつくる、物理基礎のつまずき解消ページです。試作版。電車の動きは、計算しやすいように簡単にしています。<p class="links"><a href="https://soboro1.github.io/koukou/">高校数学はこちら</a><a href="https://soboro1.github.io/chugaku/">中学数学はこちら</a></p></div></footer>
 <script src="quiz.js"></script><script src="force.js"></script>
 <script>{
 const $=i=>document.getElementById(i),T1=20,T3=10,f=(n,d=1)=>(+n.toFixed(d)).toString().replace('-','−');
