@@ -98,7 +98,7 @@ dialog{border:2px solid var(--ink);border-radius:14px;background:var(--face);col
 dialog::backdrop{background:#0008}
 dialog form,dialog section{display:grid;gap:10px;margin-bottom:22px}
 footer{border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--sub);background:var(--bg)}
-footer a{color:var(--ink)}
+footer a{color:var(--ink);display:inline-block;padding:10px 0;font-size:16px}.links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}#other:empty{display:none}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.ring{max-width:290px;order:2}.hero>div:last-child{display:contents}.nums{order:3;margin:0}.wkbox{order:4}.grades{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.ch{grid-template-columns:minmax(0,1fr)}.ch button{min-height:56px}.fig label{grid-template-columns:7.5em 1fr;font-size:15px}.trap img{width:60px;height:60px}.trap dl div{font-size:17px}header{padding-block:10px}.logo{font-size:18px}}
 </style>
@@ -109,7 +109,7 @@ footer a{color:var(--ink)}
 <nav aria-label="メニュー"><a href="#home">ホーム</a><a href="#review" id="navR">復習</a></nav>
 </header>
 <main id="main" tabindex="-1"></main>
-<footer><p>記録はこのブラウザの中だけに保存されます。名前やメールアドレスは集めません。別のスマホやパソコンには引き継がれません。</p><p>学ぶ順番は、学校や教科書によって違うことがあります。<span id="other"></span></p></footer>
+<footer><p>記録はこのブラウザの中だけに保存されます。名前やメールアドレスは集めません。別のスマホやパソコンには引き継がれません。</p><p>学ぶ順番は、学校や教科書によって違うことがあります。</p><p class="links"><span id="other"></span><a href="https://soboro1.github.io/butsuri/">高校の物理基礎はこちら</a></p></footer>
 <dialog id="dlg" aria-labelledby="dlgT">
 <h2 id="dlgT" style="margin-bottom:16px">目標と記録</h2>
 <form id="fGoal"><label for="goalH">1週間の目標（時間）</label><div class="row"><input type="number" id="goalH" min="0.5" max="60" step="0.5" required><button class="go">目標を決める</button></div></form>
@@ -343,7 +343,7 @@ $('fGoal').onsubmit=e=>{e.preventDefault();D=load();D.goal=Math.round($('goalH')
 $('fAdd').onsubmit=e=>{e.preventDefault();D=load();const x=Math.round($('addM').value),k=key(new Date());D.time[k]=num(D.time[k],0)+x*60;say(save(),`今日の記録に${fmt(x)}を足しました。`);$('addM').value=''};
 $('wipe').onclick=()=>$('wipeY').hidden=false;
 $('wipeY').onclick=()=>{let ok=true;try{localStorage.removeItem(K)}catch(e){ok=false}D=load();$('wipeY').hidden=true;say(ok,'記録を消しました。')};
-if(OTHER)$('other').innerHTML=`　<a href="${OTHER}">${S.id==='chugaku'?'高校':'中学'}数学はこちら</a>`;
+if(OTHER)$('other').innerHTML=`<a href="${OTHER}">${S.id==='chugaku'?'高校':'中学'}数学はこちら</a>`;
 route();
 try{const q=JSON.parse(sessionStorage.getItem(K));if(q&&q.list.every(i=>qs[i])&&(unit(q.from)||q.from==='review')&&(location.hash.slice(1)===q.from)){Q=q;quiz()}}catch(e){}
 }
