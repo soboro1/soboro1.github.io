@@ -59,12 +59,17 @@ summary{cursor:pointer;padding:10px 0;font-weight:700}details p{padding-bottom:6
 .lb,.lb2{fill:var(--ink);font-size:24px;font-weight:900;paint-order:stroke;stroke:var(--sky);stroke-width:7px;stroke-linejoin:round}.lb2{font-size:22px}#balance .lb{stroke:var(--bg)}#pair .lb{stroke:var(--sun);font-size:21px}
 #stage,#bstage{display:block;width:100%;height:auto}#fbench{margin-top:16px;align-items:center}#fwork{padding-bottom:28px}#fmsg{min-height:7em;margin:12px 0}#fmsg b{color:var(--red)}#fmsg .y{color:var(--ink)}
 #beq{font-style:normal;margin-top:16px}#pair svg{display:block;width:100%;max-width:420px;height:auto}#pair .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:22px}
+#mstage,#mbox,#mgraph{display:block;width:100%;height:auto}#mgraph{margin-top:20px}#mgraph text{fill:var(--ink);font-size:21px}#motion .band .lb{stroke:var(--bg)}#motion .two{align-items:center}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;margin-top:8px}.sg b{line-height:1.4}.sg button{padding:8px 13px}
+#mmsg{min-height:5.4em;margin:10px 0}#mmsg b,#msay b{color:var(--red)}#mmsg .y{color:var(--ink)}#mres{margin:14px 0 6px}#msay{min-height:7em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:24px}.three h3{border-top:4px solid var(--ink);padding-top:12px}.three .eq{font-size:30px}
+@media(max-width:680px){.three{grid-template-columns:minmax(0,1fr)}}
 .links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}.links a{padding:10px 0}
 footer{background:light-dark(#14263d,#0a1420);color:#fff;padding:26px max(5vw,16px)}
 @media(max-width:680px){.two,#pair .two,#form,#units li{grid-template-columns:minmax(0,1fr)}#scene{height:150px}#graph{height:240px}}
 </style></head><body>
 <header id="top"><div class="in">
-<nav><b>電車でわかる物理基礎</b><a href="#vt">v-tグラフ</a><a href="#force">力の見つけ方</a><a href="#map">単元一覧</a></nav></div></header>
+<nav><b>電車でわかる物理基礎</b><a href="#vt">v-tグラフ</a><a href="#force">力の見つけ方</a><a href="#motion">運動方程式</a><a href="#map">単元一覧</a></nav></div></header>
 <main class="unit" id="vt"><div class="hero"><div class="in">
 <h1><span>v-tグラフは、</span><span>電車に乗ると読める</span></h1>
 <p>駅を出て、一定の速さで走って、次の駅で止まる。いつもの電車の動きが、そのまま1本のグラフになります。</p>
@@ -117,12 +122,36 @@ footer{background:light-dark(#14263d,#0a1420);color:#fff;padding:26px max(5vw,16
 <section class="band" id="fquiz"><div class="in"><h2><span>練習6問。</span><span>間違え方まで解説します</span></h2><p>迷ったら、まず物体を1つ決めて、小さく図を描いてみましょう。</p>
 <ol class="qs" id="fqs"></ol><div class="row" style="margin-top:30px"><span class="score" id="fscore" aria-live="polite"></span><button id="freset">最初から解き直す</button></div></div></section>
 </main>
+<main class="unit" id="motion" hidden>
+<div class="hero"><div class="in">
+<h1><span>ma = F の F は、</span><span>「力の合計」</span></h1>
+<p>正の向きを決めて、力を1つずつ「＋」「−」「入れない」に分けます。分け終わると、運動方程式ができあがります。</p>
+<div class="row" id="mscenes" style="margin-top:16px"></div>
+<div class="two" style="margin-top:16px;padding-bottom:28px"><svg id="mstage" viewBox="0 0 600 360" role="img"></svg>
+<div><h2 id="mq" style="font-size:21px"></h2><div id="msigns" style="margin-top:12px"></div>
+<div class="eq" id="meq" style="margin-top:14px" aria-live="polite"></div><p id="mmsg" aria-live="polite"></p>
+<div class="row"><button class="go" id="mdone">式を確かめる</button><button id="mclear">選び直す</button></div></div></div>
+</div></div>
+<section class="band" id="friction"><div class="in"><h2><span>摩擦力は、</span><span>途中で変わる</span></h2>
+<p>床の箱を、少しずつ強く引いてみましょう。静止摩擦係数は0.50、動摩擦係数は0.25です。</p>
+<div class="two" style="margin-top:18px"><div><svg id="mbox" viewBox="0 0 600 200" role="img" aria-label="床の箱と、引く力と摩擦力"></svg><svg id="mgraph" viewBox="0 0 600 310" role="img" aria-label="引く力と摩擦力の関係のグラフ"></svg></div>
+<div><label for="mF">引く力<output id="oF"></output></label><input type="range" id="mF" min="0" max="30" step="1">
+<label for="mm">箱の質量<output id="oM"></output></label><input type="range" id="mm" min="1" max="5" step="1">
+<div class="eq" id="mres"></div><p id="msay"></p><button class="go" id="mgo" style="margin-top:8px">引いてみる</button></div></div></div></section>
+<section class="band sun"><div class="in"><h2><span>摩擦力は、</span><span>箱のようすで求め方が違う</span></h2>
+<div class="three"><div><h3>止まっている</h3><div class="eq">f = <span>押す力</span></div><p>静止摩擦力は、つり合いから求めます。係数はまだ使いません。</p></div>
+<div><h3>すべり出す直前</h3><div class="eq">f = μN</div><p>最大静止摩擦力です。「すべり出す直前」「ぎりぎり動かない」と書かれていたら、この式です。</p></div>
+<div><h3>すべっている</h3><div class="eq">f = μ′N</div><p>動摩擦力です。速さや引く力が変わっても、大きさは同じです。</p></div></div>
+<p style="margin-top:22px">N は垂直抗力です。いつも mg とは限らないので、たて方向のつり合いから求めます。</p></div></section>
+<section class="band" id="mquiz"><div class="in"><h2><span>練習6問。</span><span>間違え方まで解説します</span></h2><p>力の図を描く、正の向きを決める、式を立てる。この順番で解いてみましょう。</p>
+<ol class="qs" id="mqs"></ol><div class="row" style="margin-top:30px"><span class="score" id="mscore" aria-live="polite"></span><button id="mreset">最初から解き直す</button></div></div></section>
+</main>
 <section class="band" id="map"><div class="in">
 <h2>どこで止まっていますか？</h2>
-<p>症状から単元を選べるようにしていきます。いま使えるのは、最初の2駅です。</p>
+<p>症状から単元を選べるようにしていきます。いま使えるのは、最初の3駅です。</p>
 <ul id="units"></ul></div></section>
 <footer><div class="in">元塾講師がつくる、物理基礎のつまずき解消ページです。試作版。電車の動きは、計算しやすいように簡単にしています。<p class="links"><a href="https://soboro1.github.io/koukou/">高校数学はこちら</a><a href="https://soboro1.github.io/chugaku/">中学数学はこちら</a><a href="https://soboro1.github.io/">そぼろのHPトップへ</a></p></div></footer>
-<script src="quiz.js"></script><script src="force.js"></script>
+<script src="quiz.js"></script><script src="force.js"></script><script src="motion.js"></script>
 <script>{
 const $=i=>document.getElementById(i),T1=20,T3=10,f=(n,d=1)=>(+n.toFixed(d)).toString().replace('-','−');
 let st={a:1,c:20,t:26,m:'a',miss:'x'};
@@ -170,9 +199,9 @@ const Q=[
 ['6.0 m/sで走る自転車がブレーキをかけ、3.0秒で止まりました。進む向きを正とすると、加速度は？',[['2.0 m/s²','数字は合っています。遅くなっているので、進む向きと逆、つまりマイナスです。'],['−2.0 m/s²',1],['−18 m/s²','かけ算をしています。加速度は「1秒あたり」なので、時間で割ります。'],['−0.50 m/s²','割る順番が逆です。速度の変化 ÷ 時間です。']],'（あとの速度 − はじめの速度）÷ 時間 =（0 − 6.0）÷ 3.0 = −2.0。'],
 ['20 m/sで走る電車が、加速度−2.0 m/s²で減速して止まりました。止まるまでに進んだ距離は？',[['200 m','2axの「2」を忘れています。'],['10 m','10は止まるまでの時間（10秒）の数字です。'],['100 m',1],['−100 m','前に進みながら止まったので、距離はプラス。左辺は「あと² − はじめ²」の順です。']],'時間 t が出てこないので v² − v₀² = 2ax。0 − 20² = 2 ×（−2.0）× x、−400 = −4.0x、x = 100。']];
 makeQuiz($('qs'),$('score'),$('reset'),'butsuri-vt',Q);
-$('units').innerHTML=[['グラフと式の使い分けがわからない','速度・加速度とv-tグラフ',1],['物体にはたらく力を、図にかき込めない','力の見つけ方とつり合い',2],['ma = F の F に何を入れるかわからない','運動方程式と摩擦力'],['エネルギー保存を、いつ使えばいいかわからない','仕事と力学的エネルギー'],['熱量の計算で、文字が多くて混乱する','熱と温度'],['波のグラフが2種類あって見分けられない','波と音'],['直列と並列で、何が同じになるのか迷う','電気と回路']].map(u=>`<li class="${u[2]?'now':''}"><h3>${u[0]}</h3><p>${u[1]}（${u[2]?'<a href="#'+(u[2]===1?'vt':'force')+'">いま使えます</a>':'準備中'}）</p></li>`).join('');
+$('units').innerHTML=[['グラフと式の使い分けがわからない','速度・加速度とv-tグラフ',1],['物体にはたらく力を、図にかき込めない','力の見つけ方とつり合い',2],['ma = F の F に何を入れるかわからない','運動方程式と摩擦力',3],['エネルギー保存を、いつ使えばいいかわからない','仕事と力学的エネルギー'],['熱量の計算で、文字が多くて混乱する','熱と温度'],['波のグラフが2種類あって見分けられない','波と音'],['直列と並列で、何が同じになるのか迷う','電気と回路']].map(u=>`<li class="${u[2]?'now':''}"><h3>${u[0]}</h3><p>${u[1]}（${u[2]?'<a href="#'+['','vt','force','motion'][u[2]]+'">いま使えます</a>':'準備中'}）</p></li>`).join('');
 const route=()=>{const el=$(location.hash.slice(1)),on=el?.closest('.unit')||(el?null:$('vt'));if(on){if(on.id!=='vt')stop();document.querySelectorAll('.unit').forEach(u=>u.hidden=u!==on);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+on.id))}if(el)el.classList.contains('unit')?scrollTo(0,0):el.scrollIntoView()};
 addEventListener('hashchange',route);
-const start=d=>{const{force,...v}=d||{};if(v.a)st={...st,...v};forceStart(force);route();scene();upd();pick();const ro=new ResizeObserver(()=>{scene();graph()});ro.observe($('graph'))};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st,force:forceState()}));hot?.ready?hot.ready(start):start(hot?.data);
+const start=d=>{const{force,motion,...v}=d||{};if(v.a)st={...st,...v};forceStart(force);motionStart(motion);route();scene();upd();pick();const ro=new ResizeObserver(()=>{scene();graph()});ro.observe($('graph'))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st,force:forceState(),motion:motionState()}));hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
