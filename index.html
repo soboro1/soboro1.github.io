@@ -302,7 +302,7 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
   const school = [
     ['中', '#1f6fe4', 'そぼろ先生の数学 中学', '中1〜中3・9単元45問', '正負の数から二次方程式まで。みんなが引っかかる「罠」と例題を読んで、4択で確かめます。', 'chugaku/', '中学数学を開く'],
     ['高', '#2b8a5e', 'そぼろ先生の数学 高校', '数学I・A・II・9単元45問', '二次関数、確率、微分など。グラフを動かして、式と形のつながりをつかめます。', 'koukou/', '高校数学を開く'],
-    ['物', '#d62f2f', '電車でわかる物理基礎', '高校1年から・2単元12問', 'v-tグラフの読み方と、力の図の描き方。まちがえ方に合わせて解説が出ます。', 'butsuri/', '物理基礎を開く']
+    ['物', '#d62f2f', '電車でわかる物理基礎', '高校1年から・3単元18問', 'v-tグラフの読み方、力の図の描き方、運動方程式の立て方。まちがえ方に合わせて解説が出ます。', 'butsuri/', '物理基礎を開く']
   ];
   const cards = list => list.map(([k, col, t, kind, d, u, go]) =>
     `<article class="card"><div class="cHead"><span class="chip" style="background:${esc(col)}" aria-hidden="true">${esc(k)}</span><div><h3>${esc(t)}</h3><span class="kind">${esc(kind)}</span></div></div><p>${esc(d)}</p><a class="go" href="${esc(u)}">${esc(go)} →</a></article>`
