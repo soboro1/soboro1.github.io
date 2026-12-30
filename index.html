@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>そぼろの簿記ノート</title>
-<meta name="description" content="簿記3級から1級まで、YouTube「そぼろの数字教室」の動画とnoteの解説記事・練習問題を紹介しています。">
+<meta name="description" content="簿記3級から1級まで、YouTube「そぼろの数字教室」の動画とnoteの解説記事・練習問題を紹介しています。中学生・高校生向けの数学と物理基礎の学習サイトもあります。">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +122,7 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.feature{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
+ html{scroll-padding-top:116px}
  nav .links a{padding:6px 8px;font-size:14px}
  .grid{grid-template-columns:minmax(0,1fr)}
  .jr{grid-template-columns:2.6em minmax(0,1fr)}
@@ -142,7 +143,7 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 
 <nav aria-label="ページ内の移動">
   <a class="brand" href="#top"><img src="icon.png" alt="">そぼろの簿記ノート</a>
-  <div class="links"><a href="course.html">学習コース</a><a href="#youtube">YouTube</a><a href="#note">note</a><a href="#apps">練習アプリ</a><a href="#about">プロフィール</a></div>
+  <div class="links"><a href="course.html">学習コース</a><a href="#youtube">YouTube</a><a href="#note">note</a><a href="#apps">練習アプリ</a><a href="#school">数学・物理</a><a href="#about">プロフィール</a></div>
 </nav>
 
 <header class="hero band" id="top">
@@ -220,7 +221,15 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
   </div>
 </section>
 
-<section class="band noteBand" id="about">
+<section class="band noteBand" id="school">
+  <div class="wrap">
+    <h2>中学生・高校生の<span style="display:inline-block">数学と物理基礎</span></h2>
+    <p class="lead">つまずきやすい所を、図を動かしながら学べる無料のサイトです。登録はいりません。どれも試作版で、少しずつ直しています。</p>
+    <div class="grid" id="schoolList"></div>
+  </div>
+</section>
+
+<section class="band" id="about">
   <div class="wrap">
     <h2>書いている人</h2>
     <div class="about">
@@ -290,9 +299,16 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
     ['地', '#e0a800', '簿記3級 全11分野の地図', '無料・noteの記事', '3級の全体像と、最初の単元を学べるWebアプリです。', 'https://note.com/major_owl3656/n/n423faf14e5ab', '記事を読む'],
     ['原', '#d62f2f', '標準原価計算 38論点', '簿記1級・メンバーシップ向け', '全38論点のマップと、何度でも解ける練習アプリです。', 'https://note.com/major_owl3656/n/nece7769b0b47', '記事を見る']
   ];
-  document.getElementById('appList').innerHTML = apps.map(([k, col, t, kind, d, u, go]) =>
+  const school = [
+    ['中', '#1f6fe4', 'そぼろ先生の数学 中学', '中1〜中3・9単元45問', '正負の数から二次方程式まで。みんなが引っかかる「罠」と例題を読んで、4択で確かめます。', 'chugaku/', '中学数学を開く'],
+    ['高', '#2b8a5e', 'そぼろ先生の数学 高校', '数学I・A・II・9単元45問', '二次関数、確率、微分など。グラフを動かして、式と形のつながりをつかめます。', 'koukou/', '高校数学を開く'],
+    ['物', '#d62f2f', '電車でわかる物理基礎', '高校1年から・2単元12問', 'v-tグラフの読み方と、力の図の描き方。まちがえ方に合わせて解説が出ます。', 'butsuri/', '物理基礎を開く']
+  ];
+  const cards = list => list.map(([k, col, t, kind, d, u, go]) =>
     `<article class="card"><div class="cHead"><span class="chip" style="background:${esc(col)}" aria-hidden="true">${esc(k)}</span><div><h3>${esc(t)}</h3><span class="kind">${esc(kind)}</span></div></div><p>${esc(d)}</p><a class="go" href="${esc(u)}">${esc(go)} →</a></article>`
   ).join('');
+  document.getElementById('appList').innerHTML = cards(apps);
+  document.getElementById('schoolList').innerHTML = cards(school);
 }
 </script>
 </body>
