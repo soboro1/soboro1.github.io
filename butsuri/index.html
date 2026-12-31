@@ -59,7 +59,7 @@ summary{cursor:pointer;padding:10px 0;font-weight:700}details p{padding-bottom:6
 .lb,.lb2{fill:var(--ink);font-size:24px;font-weight:900;paint-order:stroke;stroke:var(--sky);stroke-width:7px;stroke-linejoin:round}.lb2{font-size:22px}#balance .lb{stroke:var(--bg)}#pair .lb{stroke:var(--sun);font-size:21px}
 #stage,#bstage{display:block;width:100%;height:auto}#fbench{margin-top:16px;align-items:center}#fwork{padding-bottom:28px}#fmsg{min-height:7em;margin:12px 0}#fmsg b{color:var(--red)}#fmsg .y{color:var(--ink)}
 #beq{font-style:normal;margin-top:16px}#pair svg{display:block;width:100%;max-width:420px;height:auto}#pair .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:22px}
-#mstage,#mbox,#mgraph{display:block;width:100%;height:auto}#mgraph{margin-top:20px}#mgraph text{fill:var(--ink);font-size:21px}#motion .band .lb{stroke:var(--bg)}#motion .two{align-items:center}
+#mstage,#mbox,#mgraph,#sstage,#ncase svg{display:block;width:100%;height:auto}#mgraph{margin-top:20px}#mgraph text{fill:var(--ink);font-size:21px}#motion .band .lb{stroke:var(--bg)}#motion .sun .lb{stroke:var(--sun)}.calc{margin-top:14px;font-weight:700;line-height:1.9}#motion .two{align-items:center}
 .sg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;margin-top:8px}.sg b{line-height:1.4}.sg button{padding:8px 13px}
 #mmsg{min-height:5.4em;margin:10px 0}#mmsg b,#msay b{color:var(--red)}#mmsg .y{color:var(--ink)}#mres{margin:14px 0 6px}#msay{min-height:7em}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:24px}.three h3{border-top:4px solid var(--ink);padding-top:12px}.three .eq{font-size:30px}
@@ -132,17 +132,28 @@ footer{background:light-dark(#14263d,#0a1420);color:#fff;padding:26px max(5vw,16
 <div class="eq" id="meq" style="margin-top:14px" aria-live="polite"></div><p id="mmsg" aria-live="polite"></p>
 <div class="row"><button class="go" id="mdone">式を確かめる</button><button id="mclear">選び直す</button></div></div></div>
 </div></div>
+<section class="band" id="slope"><div class="in"><h2><span>坂では、</span><span>重力を2つに分ける</span></h2>
+<p>坂の角度を変えてみましょう。重力はいつも真下で、大きさも20 Nのままです。</p>
+<div class="two" style="margin-top:18px"><svg id="sstage" viewBox="0 0 600 400" role="img"></svg>
+<div><label for="sth">坂の角度 θ<output id="oS"></output></label><input type="range" id="sth" min="0" max="45" step="5">
+<div class="calc" id="scalc" aria-live="polite"></div><p id="ssay"></p></div></div>
+<div class="three"><div><h3>1. 重力を真下に描く</h3><p>坂の上でも、重力は真下です。坂の向きには傾けません。</p></div>
+<div><h3>2. 長方形を作って分ける</h3><p>「坂にそった向き」と「坂に垂直な向き」に分けます。重力が、長方形の対角線になります。</p></div>
+<div><h3>3. θの場所を見つける</h3><p>平らな床では、床に垂直な線は重力と重なっています。床をθ傾けると、この線もθ傾きます。だから、重力とのあいだの角もθです。</p></div></div>
+<p style="margin-top:22px">θの向かい側にある「坂にそった成分」が mg sinθ、θのとなりにある「坂に垂直な成分」が mg cosθ です。三角比をまだ習っていなければ、sinθ は「重力のうち、坂にそって効く割合」と読んでください。30°なら、ちょうど半分です。</p></div></section>
 <section class="band" id="friction"><div class="in"><h2><span>摩擦力は、</span><span>途中で変わる</span></h2>
 <p>床の箱を、少しずつ強く引いてみましょう。静止摩擦係数は0.50、動摩擦係数は0.25です。</p>
 <div class="two" style="margin-top:18px"><div><svg id="mbox" viewBox="0 0 600 200" role="img" aria-label="床の箱と、引く力と摩擦力"></svg><svg id="mgraph" viewBox="0 0 600 310" role="img" aria-label="引く力と摩擦力の関係のグラフ"></svg></div>
 <div><label for="mF">引く力<output id="oF"></output></label><input type="range" id="mF" min="0" max="30" step="1">
 <label for="mm">箱の質量<output id="oM"></output></label><input type="range" id="mm" min="1" max="5" step="1">
-<div class="eq" id="mres"></div><p id="msay"></p><button class="go" id="mgo" style="margin-top:8px">引いてみる</button></div></div></div></section>
+<div class="calc" id="mcalc"></div><div class="eq" id="mres"></div><p id="msay"></p><button class="go" id="mgo" style="margin-top:8px">引いてみる</button></div></div></div></section>
 <section class="band sun"><div class="in"><h2><span>摩擦力は、</span><span>箱のようすで求め方が違う</span></h2>
-<div class="three"><div><h3>止まっている</h3><div class="eq">f = <span>押す力</span></div><p>静止摩擦力は、つり合いから求めます。係数はまだ使いません。</p></div>
+<div class="three"><div><h3>止まっている</h3><div class="eq">f = <span>つり合う力</span></div><p>つり合いの式から求めます。床で横に押しているだけなら f = 押す力、坂に置いただけなら f = mg sinθ です。係数はまだ使いません。</p></div>
 <div><h3>すべり出す直前</h3><div class="eq">f = μN</div><p>最大静止摩擦力です。「すべり出す直前」「ぎりぎり動かない」と書かれていたら、この式です。</p></div>
 <div><h3>すべっている</h3><div class="eq">f = μ′N</div><p>動摩擦力です。速さや引く力が変わっても、大きさは同じです。</p></div></div>
-<p style="margin-top:22px">N は垂直抗力です。いつも mg とは限らないので、たて方向のつり合いから求めます。</p></div></section>
+<h2 style="margin-top:44px"><span>N は、</span><span>いつも mg ではない</span></h2>
+<p>N は垂直抗力です。面に垂直な方向のつり合いから求めます。どれも重さ20 Nの箱で考えます。</p>
+<div class="three" id="ncase"></div></div></section>
 <section class="band" id="mquiz"><div class="in"><h2><span>練習6問。</span><span>間違え方まで解説します</span></h2><p>力の図を描く、正の向きを決める、式を立てる。この順番で解いてみましょう。</p>
 <ol class="qs" id="mqs"></ol><div class="row" style="margin-top:30px"><span class="score" id="mscore" aria-live="polite"></span><button id="mreset">最初から解き直す</button></div></div></section>
 </main>
