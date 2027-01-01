@@ -109,7 +109,7 @@ footer a{color:var(--ink);display:inline-block;padding:10px 0;font-size:16px}.li
 <nav aria-label="メニュー"><a href="#home">ホーム</a><a href="#review" id="navR">復習</a></nav>
 </header>
 <main id="main" tabindex="-1"></main>
-<footer><p>記録はこのブラウザの中だけに保存されます。名前やメールアドレスは集めません。別のスマホやパソコンには引き継がれません。</p><p>学ぶ順番は、学校や教科書によって違うことがあります。</p><p class="links"><span id="other"></span><a href="https://soboro1.github.io/butsuri/">高校の物理基礎はこちら</a><a href="https://soboro1.github.io/">そぼろのHPトップへ</a></p></footer>
+<footer><p>記録はこのブラウザの中だけに保存されます。名前やメールアドレスは集めません。別のスマホやパソコンには引き継がれません。</p><p>学ぶ順番は、学校や教科書によって違うことがあります。</p><p class="links"><span id="other"></span><a href="https://soboro1.github.io/butsuri/">高校の物理基礎はこちら</a><a href="https://soboro1.github.io/">そぼろのHPトップへ</a></p><p>閲覧数を数えています（GoatCounter）。Cookieは使わず、個人は特定しません。</p></footer>
 <dialog id="dlg" aria-labelledby="dlgT">
 <h2 id="dlgT" style="margin-bottom:16px">目標と記録</h2>
 <form id="fGoal"><label for="goalH">1週間の目標（時間）</label><div class="row"><input type="number" id="goalH" min="0.5" max="60" step="0.5" required><button class="go">目標を決める</button></div></form>
@@ -345,5 +345,5 @@ route();
 try{const q=JSON.parse(sessionStorage.getItem(K));if(q&&q.list.every(i=>qs[i])&&(unit(q.from)||q.from==='review')&&(location.hash.slice(1)===q.from)){Q=q;quiz()}}catch(e){}
 }
 </script>
-</body>
+<script src="/count-views.js" defer></script></body>
 </html>
