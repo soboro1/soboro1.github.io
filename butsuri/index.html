@@ -163,7 +163,7 @@ footer{background:light-dark(#14263d,#0a1420);color:#fff;padding:26px max(5vw,16
 <ul id="units"></ul>
 <div id="print" style="margin-top:44px"><h2>紙で練習する</h2><p>力の図を、自分の手で描くプリントです。1ページ目が問題8つ、2ページ目が答えです。A4の両面に印刷すると、1枚になります。</p>
 <p style="margin-top:14px"><a href="force-print.pdf" target="_blank" rel="noopener">力の図の練習プリントを開く（PDF）</a></p></div></div></section>
-<footer><div class="in">元塾講師がつくる、物理基礎のつまずき解消ページです。試作版。電車の動きは、計算しやすいように簡単にしています。<p class="links"><a href="https://soboro1.github.io/koukou/">高校数学はこちら</a><a href="https://soboro1.github.io/chugaku/">中学数学はこちら</a><a href="https://soboro1.github.io/">そぼろのHPトップへ</a></p></div></footer>
+<footer><div class="in">元塾講師がつくる、物理基礎のつまずき解消ページです。試作版。電車の動きは、計算しやすいように簡単にしています。<p class="links"><a href="https://soboro1.github.io/koukou/">高校数学はこちら</a><a href="https://soboro1.github.io/chugaku/">中学数学はこちら</a><a href="https://soboro1.github.io/">そぼろのHPトップへ</a></p><p>閲覧数を数えています（GoatCounter）。Cookieは使わず、個人は特定しません。</p></div></footer>
 <script src="quiz.js"></script><script src="force.js"></script><script src="motion.js"></script>
 <script>{
 const $=i=>document.getElementById(i),T1=20,T3=10,f=(n,d=1)=>(+n.toFixed(d)).toString().replace('-','−');
@@ -217,4 +217,4 @@ const route=()=>{const el=$(location.hash.slice(1)),on=el?.closest('.unit')||(el
 addEventListener('hashchange',route);
 const start=d=>{const{force,motion,...v}=d||{};if(v.a)st={...st,...v};forceStart(force);motionStart(motion);route();scene();upd();pick();const ro=new ResizeObserver(()=>{scene();graph()});ro.observe($('graph'))};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st,force:forceState(),motion:motionState()}));hot?.ready?hot.ready(start):start(hot?.data);
-}</script></body></html>
+}</script><script src="/count-views.js" defer></script></body></html>
